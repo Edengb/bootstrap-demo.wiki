@@ -104,7 +104,8 @@ This separation means routine app changes go through fast, low-risk workload PRs
 The bootstrap is intentionally tiny. It deliberately does **not** include:
 
 - VPCs, subnets, or any networking — those belong in a `network-infra` workload repo.
-- KMS keys (the state bucket uses AES256, which is bucket-managed; if you want CMK encryption, that's an extension).
+- KMS keys (the state bucket uses AES256/SSE-S3 for demo simplicity; for production, evaluate SSE-KMS with a customer-managed key when you need key policy control, rotation, or auditability).
+- S3 server access logging (omitted to avoid a second log bucket, log-delivery policy, lifecycle rules, and extra scanner noise; evaluate it for production audit requirements).
 - CloudTrail, Config, GuardDuty, or other org-wide security baselines — those belong in an organization-management account, not in a per-workload bootstrap.
 - Cross-region replication of state — single-region by design. Replicate via S3 bucket replication if you need it.
 
